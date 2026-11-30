@@ -25,11 +25,28 @@ The single-sensor setup was dropped after repeated overshoot at sharp bends. The
 
 ## Firmware
 
-[Line_Following_1.ino](src/Line_Following_1/Line_Following_1.ino) is the current three-sensor development sketch. Open it in Arduino IDE, select **Arduino Uno**, and install the **LiquidCrystal** library if needed.
+Open the sketch you want to run in Arduino IDE, select **Arduino Uno**, and install the **LiquidCrystal** library if needed.
 
-The sketch reads left, centre and right sensors on D2, A5 and D12. These pins overlap the earlier optical speed inputs on D2 and D12. Check the wiring, sensor polarity and motor directions before a track run. SELECT starts or stops a run, and RIGHT switches between the sensor and statistics displays.
+| Sketch | Function |
+| --- | --- |
+| [Line_Following_1](src/Line_Following_1/Line_Following_1.ino) | Earlier three-sensor build with PWM steering, estimated distance and an 18-second finish detection delay. |
+| [Line_Following_2](src/Line_Following_2/Line_Following_2.ino) | Three-sensor line following with digital motor control and a 13-second finish detection delay. |
+| [Line_Following_3_avoid](src/Line_Following_3_avoid/Line_Following_3_avoid.ino) | Standalone line following and timed ultrasonic obstacle avoidance. The avoidance manoeuvre starts at 20 cm. Use SELECT to start or stop a run. |
+| [Line_Following_4_Combine](src/Line_Following_4_Combine/Line_Following_4_Combine.ino) | Final integrated sketch with automatic line following, ultrasonic avoidance and eight-direction Bluetooth gamepad control. |
 
-The current sketch arms finish detection after 18 seconds. It estimates distance from the applied PWM. The settings used for the 19.1-second run and the accuracy of the distance estimate still need confirmation.
+### Standalone and integrated wiring
+
+Both obstacle-avoidance sketches use the left, centre and right IR inputs on D2, A5 and D12. Connect Uno A1, A2, A3 and A4 to L298N IN4, IN3, IN2 and IN1 respectively. Both enable inputs are tied to logic 5 V. The HC-SR04 uses D11 for both signals. Connect TRIG directly and ECHO through a 2.2 kΩ resistor. Use a common ground.
+
+For the integrated sketch, connect HC-05 TX to Uno D0 (RX). The hardware serial port runs at 9600 baud. Leave HC-05 RX and Uno D1 disconnected. Disconnect the D0 signal wire before uploading over USB and reconnect it afterward.
+
+### Integrated controls
+
+In Aero Gamepad mode, Cross (`BTN_A`) starts automatic line following. Circle (`BTN_B`) brakes and returns to manual control. The left stick sends `JOY` commands and returning the stick to centre stops the car. The firmware ignores right-stick `RS` messages.
+
+The integrated sketch samples for obstacles at 65 ms intervals. Three consecutive readings at or below 30 cm trigger automatic avoidance or block forward and diagonal-forward motion in manual mode. Manual forward motion remains blocked until three consecutive samples report at least 33 cm or no echo. After a blockage cancels a forward command, a new command is required to move forward again. During automatic avoidance, two consecutive readings at or below 15 cm trigger an abort once the first pivot is complete.
+
+Both obstacle-avoidance sketches compile for Arduino Uno. The recorded 19.1-second run predates these builds. The final Bluetooth wiring and physical stopping distance still need testing.
 
 ## Evidence and assessment
 
