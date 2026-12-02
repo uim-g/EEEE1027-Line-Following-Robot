@@ -1,7 +1,7 @@
 /*
  * Aero Gamepad and three-sensor line follower for Arduino Uno and L298N.
  *
- * Wiring: A1 -> IN4, A2 -> IN3, A3 -> IN2, A4 -> IN1.
+ * Wiring: A1 -> IN4, A2 -> IN3, A3 -> IN2, D3 -> IN1.
  * Tie ENA and ENB to the logic 5 V rail and share ground with the Uno.
  * The sketch commands full forward, full reverse or braking on each side.
  *
@@ -26,7 +26,7 @@ LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 
 // The three IR signals are digital. The keypad is an analogue resistor ladder.
 const byte LEFT_IR   = 2;
-const byte CENTER_IR = A5;
+const byte CENTER_IR = 13;
 const byte RIGHT_IR  = 12;
 const byte KEY_PIN   = A0;
 
@@ -56,7 +56,7 @@ const float FULL_DRIVE_MM_PER_MS = OLD_LEFT_MM_PER_PWM_SEC * 255.0f / 1000.0f;
 // Channel A drives OUT1/OUT2. Channel B drives OUT3/OUT4.
 // Each pair is ordered so the first input was high in the tested forward setup.
 const byte CHANNEL_A_INPUT1 = A3;
-const byte CHANNEL_A_INPUT2 = A4;
+const byte CHANNEL_A_INPUT2 = 3;
 const byte CHANNEL_B_INPUT1 = A1;
 const byte CHANNEL_B_INPUT2 = A2;
 
