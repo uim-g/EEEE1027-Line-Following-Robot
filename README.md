@@ -33,6 +33,8 @@ Open the sketch you want to run in Arduino IDE, select **Arduino Uno**, and inst
 | [Line_Following_2](src/Line_Following_2/Line_Following_2.ino) | Three-sensor line following with digital motor control and a 13-second finish detection delay. |
 | [Line_Following_3_avoid](src/Line_Following_3_avoid/Line_Following_3_avoid.ino) | Standalone line following and timed ultrasonic obstacle avoidance. The avoidance manoeuvre starts at 20 cm. Use SELECT to start or stop a run. |
 | [Line_Following_4_Combine](src/Line_Following_4_Combine/Line_Following_4_Combine.ino) | Final integrated sketch with automatic line following, ultrasonic avoidance and eight-direction Bluetooth gamepad control. |
+| [Project Week 3 · Task 1](src/Line_Following_5_MPU_Task1/Line_Following_5_MPU_Task1.ino) | Detects the foot of the descent with the MPU-6050, brakes after an estimated 35 cm, waits 3 s and resumes line following. |
+| [Project Week 3 · Task 2](src/Line_Following_5_MPU_Task2/Line_Following_5_MPU_Task2.ino) | Detects the ramp crest and uses gyro feedback for a programmed 360° turn. |
 
 ### Standalone and integrated wiring
 
